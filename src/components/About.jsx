@@ -1,4 +1,12 @@
+import Reveal from './Reveal'
 const experiences = [
+  {
+    role: 'UI/UX Designer & QA Tester',
+    company: 'Client Products',
+    period: '2024 - Present',
+    description:
+      'Designing user flows, wireframes and responsive interfaces, then testing every release (functional, cross-browser and regression testing) before it goes live.',
+  },
   {
     role: 'Full Stack Developer',
     company: 'Freelance / Projects',
@@ -25,15 +33,15 @@ export default function About() {
 
       <div className="max-w-6xl mx-auto px-6">
         {/* Section Header */}
-        <div className="mb-16">
+        <Reveal className="mb-16">
           <p className="font-code text-purple-400 text-sm font-medium mb-2">Get to know me</p>
           <h2 className="text-4xl md:text-5xl font-black text-white mb-4">About Me</h2>
           <div className="section-divider" />
-        </div>
+        </Reveal>
 
         <div className="grid lg:grid-cols-2 gap-16 items-start">
           {/* Left – Bio */}
-          <div>
+          <Reveal variant="left">
             {/* Avatar placeholder */}
             <div className="w-35 h-35 mx-auto lg:mx-0 mb-8 rounded-2xl bg-gradient-to-br from-purple-600 to-indigo-600 flex items-center justify-center glow relative overflow-hidden">
               <span className="text-5xl font-black text-white select-none">S</span>
@@ -41,13 +49,14 @@ export default function About() {
             </div>
 
             <h3 className="text-2xl font-bold text-white mb-4">
-              Passionate Developer &amp; Problem Solver
+              Developer, UI/UX Expert &amp; Tester
             </h3>
 
             <p className="text-slate-400 leading-relaxed mb-4">
               I&apos;m Sirisha, a passionate Full Stack Developer with a strong focus on building
-              clean, efficient, and user-friendly web applications. I love turning complex
-              problems into simple, beautiful, and intuitive designs.
+              clean, efficient, and user-friendly web applications. As a UI/UX expert I turn
+              complex problems into simple, beautiful, and intuitive designs, and as a tester
+              I make sure every release works reliably before it reaches users.
             </p>
             <p className="text-slate-400 leading-relaxed mb-8">
               My expertise spans across the full stack — from crafting polished UIs with React
@@ -62,7 +71,7 @@ export default function About() {
                 { label: 'Location', value: 'India' },
                 { label: 'Availability', value: 'Open to work' },
                 { label: 'Experience', value: '2+ Years' },
-                { label: 'Focus', value: 'Full Stack Dev' },
+                { label: 'Focus', value: 'Dev · UI/UX · QA' },
               ].map(({ label, value }) => (
                 <div
                   key={label}
@@ -75,10 +84,10 @@ export default function About() {
                 </div>
               ))}
             </div>
-          </div>
+          </Reveal>
 
           {/* Right – Experience Timeline */}
-          <div>
+          <Reveal variant="right" delay={150}>
             <h3 className="text-xl font-bold text-white mb-8 flex items-center gap-3">
               <span className="w-8 h-8 rounded-lg bg-purple-600/30 flex items-center justify-center text-purple-400">
                 ⚡
@@ -124,6 +133,7 @@ export default function About() {
                 {[
                   'React', 'JavaScript', 'Tailwind CSS', 'Ruby', 'Roda',
                   'PostgreSQL', 'HTML5', 'CSS3', 'Git', 'REST APIs',
+                  'UI/UX Design', 'Wireframing', 'Manual Testing', 'Regression Testing',
                 ].map((tech) => (
                   <span
                     key={tech}
@@ -134,7 +144,7 @@ export default function About() {
                 ))}
               </div>
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

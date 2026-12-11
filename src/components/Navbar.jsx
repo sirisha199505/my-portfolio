@@ -5,6 +5,7 @@ const navLinks = [
   { label: 'About', href: '#about' },
   { label: 'Skills', href: '#skills' },
   { label: 'Projects', href: '#projects' },
+  { label: 'Products', href: '#products' },
   { label: 'Contact', href: '#contact' },
 ]
 
@@ -17,7 +18,7 @@ export default function Navbar() {
     const handleScroll = () => {
       setScrolled(window.scrollY > 50)
 
-      const sections = ['home', 'about', 'skills', 'projects', 'contact']
+      const sections = ['home', 'about', 'skills', 'projects', 'products', 'contact']
       for (const id of sections.reverse()) {
         const el = document.getElementById(id)
         if (el && window.scrollY >= el.offsetTop - 100) {
@@ -42,7 +43,7 @@ export default function Navbar() {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 nav-blur transition-all duration-300 ${
+      className={`nav-in fixed top-0 left-0 right-0 z-50 nav-blur transition-all duration-300 ${
         scrolled ? 'bg-[#0a0a0f]/90 border-b border-white/5 py-3' : 'bg-transparent py-5'
       }`}
     >
@@ -63,13 +64,18 @@ export default function Navbar() {
               <a
                 href={href}
                 onClick={(e) => { e.preventDefault(); handleNav(href) }}
-                className={`text-sm font-medium transition-colors duration-200 hover:text-purple-400 ${
+                className={`group relative text-sm font-medium transition-colors duration-200 hover:text-purple-400 ${
                   active === href.replace('#', '')
                     ? 'text-purple-400'
                     : 'text-slate-400'
                 }`}
               >
                 {label}
+                <span
+                  className={`absolute -bottom-1.5 left-0 h-0.5 w-full rounded-full bg-gradient-to-r from-purple-500 to-indigo-500 origin-left transition-transform duration-300 ${
+                    active === href.replace('#', '') ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
+                  }`}
+                />
               </a>
             </li>
           ))}
@@ -79,7 +85,7 @@ export default function Navbar() {
         <a
           href="#contact"
           onClick={(e) => { e.preventDefault(); handleNav('#contact') }}
-          className="hidden md:block px-5 py-2 rounded-full text-sm font-semibold bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white transition-all duration-200 glow-sm"
+          className="btn-shine hidden md:block px-5 py-2 rounded-full text-sm font-semibold bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white transition-all duration-200 glow-sm"
         >
           Hire Me
         </a>

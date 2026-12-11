@@ -1,3 +1,4 @@
+import Reveal from './Reveal'
 import { useState, useRef } from 'react'
 import emailjs from '@emailjs/browser'
 
@@ -52,15 +53,15 @@ export default function Contact() {
 
       <div className="max-w-6xl mx-auto px-6">
         {/* Header */}
-        <div className="mb-16">
+        <Reveal className="mb-16">
           <p className="font-code text-purple-400 text-sm font-medium mb-2">Let&apos;s connect</p>
           <h2 className="text-4xl md:text-5xl font-black text-white mb-4">Get In Touch</h2>
           <div className="section-divider" />
-        </div>
+        </Reveal>
 
         <div className="grid lg:grid-cols-5 gap-12">
           {/* Left info column */}
-          <div className="lg:col-span-2 flex flex-col gap-8">
+          <Reveal variant="left" className="lg:col-span-2 flex flex-col gap-8">
             <p className="text-slate-400 leading-relaxed">
               I&apos;m currently open to new opportunities. Whether you have a project in mind,
               want to collaborate, or just want to say hi — my inbox is always open!
@@ -123,10 +124,10 @@ export default function Contact() {
                 ))}
               </div>
             </div>
-          </div>
+          </Reveal>
 
           {/* Right – Contact form */}
-          <div className="lg:col-span-3">
+          <Reveal variant="right" delay={150} className="lg:col-span-3">
             <form
               ref={formRef}
               onSubmit={handleSubmit}
@@ -192,7 +193,7 @@ export default function Contact() {
               <button
                 type="submit"
                 disabled={status === 'sending' || status === 'sent'}
-                className="w-full py-4 rounded-xl font-semibold text-white bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 disabled:opacity-60 disabled:cursor-not-allowed transition-all glow-sm"
+                className="btn-shine w-full py-4 rounded-xl font-semibold text-white bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 disabled:opacity-60 disabled:cursor-not-allowed transition-all glow-sm"
               >
                 {status === 'sending' ? 'Sending...' : status === 'sent' ? '✓ Message Sent!' : 'Send Message'}
               </button>
@@ -208,7 +209,7 @@ export default function Contact() {
                 </p>
               )}
             </form>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

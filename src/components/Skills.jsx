@@ -1,3 +1,4 @@
+import Reveal from './Reveal'
 import { useEffect, useRef, useState } from 'react'
 
 const skillCategories = [
@@ -36,6 +37,32 @@ const skillCategories = [
       { name: 'PostgreSQL', level: 80, icon: '🐘' },
       { name: 'Git', level: 85, icon: '🐙' },
       { name: 'Vite', level: 80, icon: '⚡' },
+    ],
+  },
+  {
+    category: 'UI/UX Design',
+    icon: '✏️',
+    color: 'from-fuchsia-500 to-rose-500',
+    borderColor: 'border-fuchsia-500/25',
+    bgColor: 'bg-fuchsia-500/8',
+    skills: [
+      { name: 'User Flows & Wireframing', level: 88, icon: '🧭' },
+      { name: 'Responsive Design', level: 92, icon: '📱' },
+      { name: 'Prototyping', level: 85, icon: '🖼️' },
+      { name: 'Design Systems', level: 84, icon: '🎛️' },
+    ],
+  },
+  {
+    category: 'Testing & QA',
+    icon: '🧪',
+    color: 'from-emerald-500 to-teal-500',
+    borderColor: 'border-emerald-500/25',
+    bgColor: 'bg-emerald-500/8',
+    skills: [
+      { name: 'Manual & Functional Testing', level: 88, icon: '✅' },
+      { name: 'Test Cases & Bug Reporting', level: 87, icon: '🐞' },
+      { name: 'Cross-browser Testing', level: 85, icon: '🌍' },
+      { name: 'Regression & UAT', level: 82, icon: '🔁' },
     ],
   },
 ]
@@ -97,22 +124,22 @@ export default function Skills() {
 
       <div className="max-w-6xl mx-auto px-6">
         {/* Header */}
-        <div className="mb-16">
+        <Reveal className="mb-16">
           <p className="font-code text-purple-400 text-sm font-medium mb-2">What I bring</p>
           <h2 className="text-4xl md:text-5xl font-black text-white mb-4">Skills</h2>
           <div className="section-divider" />
-        </div>
+        </Reveal>
 
         {/* Skill cards */}
-        <div className="grid md:grid-cols-3 gap-6 mb-16">
-          {skillCategories.map((cat) => (
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+          {skillCategories.map((cat, ci) => (
+            <Reveal key={cat.category} variant="up" delay={ci * 150}>
             <div
-              key={cat.category}
-              className={`rounded-2xl border ${cat.borderColor} ${cat.bgColor} p-6 card-hover`}
+              className={`group h-full rounded-2xl border ${cat.borderColor} ${cat.bgColor} p-6 card-hover`}
             >
               <div className="flex items-center gap-3 mb-6">
                 <div
-                  className={`w-10 h-10 rounded-xl bg-gradient-to-br ${cat.color} flex items-center justify-center text-lg`}
+                  className={`wiggle w-10 h-10 rounded-xl bg-gradient-to-br ${cat.color} flex items-center justify-center text-lg`}
                 >
                   {cat.icon}
                 </div>
@@ -128,11 +155,12 @@ export default function Skills() {
                 />
               ))}
             </div>
+            </Reveal>
           ))}
         </div>
 
         {/* Tech logos marquee */}
-        <div className="mt-12">
+        <Reveal className="mt-12" variant="blur">
           <p className="text-center text-sm text-slate-500 font-medium uppercase tracking-widest mb-8">
             Technologies
           </p>
@@ -140,7 +168,7 @@ export default function Skills() {
             {techLogos.map(({ name, abbr, color }) => (
               <div
                 key={name}
-                className="group flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-white/3 border border-white/8 hover:border-white/20 transition-all duration-200 cursor-default"
+                className="group hover:-translate-y-1 flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-white/3 border border-white/8 hover:border-white/20 transition-all duration-200 cursor-default"
               >
                 <div
                   className="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-black text-white"
@@ -154,7 +182,7 @@ export default function Skills() {
               </div>
             ))}
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   )
